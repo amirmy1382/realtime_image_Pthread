@@ -3,6 +3,12 @@
 This project implements a bounded-queue Pthreads pipeline with Capture, Filter,
 Motion Detection, Compose, Record, and main-thread Display stages.
 
+The worker entry points are kept in separate stage files:
+`CaptureVideo.cpp`, `FilterImage.cpp`, `DetectMotion.cpp`, `ComposeImage.cpp`,
+`RecordVideo.cpp`, and `Display.cpp`. `main.cpp` only parses configuration,
+creates queues/context/threads, runs Display, and joins/shutdowns workers.
+Shared processing and parallel block helpers remain in `processing.cpp`.
+
 ```bash
 cmake -S . -B build
 cmake --build build

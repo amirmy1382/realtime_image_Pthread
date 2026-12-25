@@ -14,6 +14,12 @@ find_package(OpenCV REQUIRED)
 
 add_executable(realtime_image_pthread
   src/main.cpp
+  src/CaptureVideo.cpp
+  src/FilterImage.cpp
+  src/DetectMotion.cpp
+  src/ComposeImage.cpp
+  src/RecordVideo.cpp
+  src/Display.cpp
   src/processing.cpp
 )
 target_include_directories(realtime_image_pthread PRIVATE include)
