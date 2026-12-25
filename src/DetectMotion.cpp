@@ -9,9 +9,11 @@ void* detectMotion(void* arg) {
         ComposeMessage message;
         message.kind = ComposeKind::Motion;
         message.id = frame.id;
-        if (!previous.empty())
-            message.boxes =
-                detectMotion(frame.image, previous);
+        if (!previous.empty()) {
+            int workers = context->internal_parallel->load(std::memory_order_relaxed)
+                              ? context->processing_workers : 1;
+            message.boxes = detectMotion(frame.image, previous, workers);
+        }
         context->compose_input->push(message);
         previous = frame.image.clone();
     }

@@ -37,6 +37,8 @@ struct PipelineContext {
     pthread_cond_t* control_condition;
     bool* paused;
     bool* quit;
+    std::atomic<bool>* internal_parallel;
+    int processing_workers = 1;
 
     std::string input_path;
     int camera_index = 0;

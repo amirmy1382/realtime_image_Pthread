@@ -2,6 +2,8 @@
 
 #include <opencv2/highgui.hpp>
 
+#include <iostream>
+
 void runDisplay(PipelineContext* context) {
     cv::namedWindow("Realtime Pipeline", cv::WINDOW_AUTOSIZE);
     for (;;) {
@@ -12,7 +14,12 @@ void runDisplay(PipelineContext* context) {
         if (context->display_output->closed() && newest.empty()) break;
 
         int key = cv::waitKey(30);
-        if (key == 'p' || key == 'P') {
+        if (key == 'm' || key == 'M') {
+            bool enabled = !context->internal_parallel->load(std::memory_order_relaxed);
+            context->internal_parallel->store(enabled, std::memory_order_relaxed);
+            std::cout << "Internal processing Pthreads: "
+                      << (enabled ? "ON" : "OFF") << "\n";
+        } else if (key == 'p' || key == 'P') {
             pthread_mutex_lock(context->control_mutex);
             *context->paused = true;
             pthread_mutex_unlock(context->control_mutex);

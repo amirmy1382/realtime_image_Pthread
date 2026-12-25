@@ -3,7 +3,9 @@
 #include "app.hpp"
 
 #include <atomic>
+#include <algorithm>
 #include <iostream>
+#include <thread>
 
 int main(int argc, char** argv) {
     AppConfig config;
@@ -22,6 +24,7 @@ int main(int argc, char** argv) {
     pthread_cond_init(&controlCondition, nullptr);
     bool paused = false;
     bool quit = false;
+    std::atomic<bool> internalParallel(false);
 
     PipelineContext context;
     context.filter_input = &filterInput;
@@ -34,6 +37,11 @@ int main(int argc, char** argv) {
     context.control_condition = &controlCondition;
     context.paused = &paused;
     context.quit = &quit;
+    context.internal_parallel = &internalParallel;
+    context.processing_workers =
+        static_cast<int>(std::min(4u,
+                                  std::max(1u,
+                                           std::thread::hardware_concurrency())));
     context.input_path = config.input_path;
     context.camera_index = config.camera_index;
     context.output_path = config.output_path;

@@ -5,7 +5,9 @@ void* filterImage(void* arg) {
     auto* context = static_cast<PipelineContext*>(arg);
     Frame frame;
     while (context->filter_input->pop(frame)) {
-        cv::Mat filtered = applyEmboss(frame.image);
+        int workers = context->internal_parallel->load(std::memory_order_relaxed)
+                          ? context->processing_workers : 1;
+        cv::Mat filtered = applyEmboss(frame.image, workers);
         Frame recordFrame = frame;
         recordFrame.image = filtered.clone();
         context->record_output->push(recordFrame);

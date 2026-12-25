@@ -25,3 +25,5 @@ runtime:
 
 Window controls: `p` pauses capture, `r` resumes capture, and `q` or Escape
 quits. If no capture source is available, the program uses synthetic frames.
+Press `m` to toggle internal processing Pthreads on/off. The six-stage Pthread
+pipeline remains active in both modes.
