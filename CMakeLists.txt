@@ -1,14 +1,20 @@
 cmake_minimum_required(VERSION 3.16)
 project(realtime_image_pthread LANGUAGES CXX)
 
+
+if(APPLE)
+    set(CMAKE_CXX_COMPILER "/usr/bin/c++" CACHE FILEPATH "C++ compiler" FORCE)
+endif()
+
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Threads REQUIRED)
 
-if(APPLE)
-  list(APPEND CMAKE_PREFIX_PATH "/opt/homebrew/opt/opencv")
-  set(OpenCV_DIR "/opt/homebrew/opt/opencv/lib/cmake/opencv5")
+if(APPLE AND EXISTS "/opt/local/libexec/opencv4/cmake/OpenCVConfig.cmake")
+    set(OpenCV_DIR "/opt/local/libexec/opencv4/cmake" CACHE PATH
+        "MacPorts OpenCV package directory" FORCE)
 endif()
 find_package(OpenCV REQUIRED)
 
