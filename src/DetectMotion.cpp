@@ -11,7 +11,7 @@ void* detectMotion(void* arg) {
         message.id = frame.id;
         if (!previous.empty())
             message.boxes =
-                detectMotion(frame.image, previous, context->motion_workers);
+                detectMotion(frame.image, previous);
         context->compose_input->push(message);
         previous = frame.image.clone();
     }

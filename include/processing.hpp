@@ -4,7 +4,6 @@
 
 #include <opencv2/core.hpp>
 
-cv::Mat applyEmboss(const cv::Mat& source, int workers);
+cv::Mat applyEmboss(const cv::Mat& source);
 std::vector<cv::Rect> detectMotion(const cv::Mat& current,
-                                   const cv::Mat& previous,
-                                   int workers);
+                                   const cv::Mat& previous);

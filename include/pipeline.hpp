@@ -41,6 +41,4 @@ struct PipelineContext {
     std::string input_path;
     int camera_index = 0;
     std::string output_path;
-    int filter_workers = 1;
-    int motion_workers = 1;
 };

@@ -14,6 +14,7 @@ find_package(OpenCV REQUIRED)
 
 add_executable(realtime_image_pthread
   src/main.cpp
+  src/App.cpp
   src/CaptureVideo.cpp
   src/FilterImage.cpp
   src/DetectMotion.cpp

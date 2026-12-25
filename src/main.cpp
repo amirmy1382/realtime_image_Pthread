@@ -1,44 +1,13 @@
 #include "pipeline.hpp"
 #include "stages.hpp"
+#include "app.hpp"
 
 #include <atomic>
-#include <cstring>
 #include <iostream>
-#include <string>
-
-namespace {
-
-void printUsage(const char* program) {
-    std::cout
-        << "Usage: " << program
-        << " [--input path] [--camera index] [--output path]\n"
-        << "       [--filter-workers N] [--motion-workers N]\n";
-}
-
-}
 
 int main(int argc, char** argv) {
-    std::string input;
-    std::string output = "output.mp4";
-    int camera = 0;
-    int filterWorkers = 1;
-    int motionWorkers = 1;
-
-    for (int i = 1; i < argc; ++i) {
-        if (!std::strcmp(argv[i], "--input") && i + 1 < argc) input = argv[++i];
-        else if (!std::strcmp(argv[i], "--camera") && i + 1 < argc)
-            camera = std::stoi(argv[++i]);
-        else if (!std::strcmp(argv[i], "--output") && i + 1 < argc)
-            output = argv[++i];
-        else if (!std::strcmp(argv[i], "--filter-workers") && i + 1 < argc)
-            filterWorkers = std::max(1, std::stoi(argv[++i]));
-        else if (!std::strcmp(argv[i], "--motion-workers") && i + 1 < argc)
-            motionWorkers = std::max(1, std::stoi(argv[++i]));
-        else if (!std::strcmp(argv[i], "--help")) {
-            printUsage(argv[0]);
-            return 0;
-        }
-    }
+    AppConfig config;
+    if (!parseArguments(argc, argv, config)) return 0;
 
     ThreadQueue<Frame> filterInput(32);
     ThreadQueue<Frame> motionInput(32);
@@ -65,11 +34,9 @@ int main(int argc, char** argv) {
     context.control_condition = &controlCondition;
     context.paused = &paused;
     context.quit = &quit;
-    context.input_path = input;
-    context.camera_index = camera;
-    context.output_path = output;
-    context.filter_workers = filterWorkers;
-    context.motion_workers = motionWorkers;
+    context.input_path = config.input_path;
+    context.camera_index = config.camera_index;
+    context.output_path = config.output_path;
 
     pthread_t workers[5];
     void* (*functions[5])(void*) = {

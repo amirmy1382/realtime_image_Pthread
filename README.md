@@ -7,7 +7,8 @@ The worker entry points are kept in separate stage files:
 `CaptureVideo.cpp`, `FilterImage.cpp`, `DetectMotion.cpp`, `ComposeImage.cpp`,
 `RecordVideo.cpp`, and `Display.cpp`. `main.cpp` only parses configuration,
 creates queues/context/threads, runs Display, and joins/shutdowns workers.
-Shared processing and parallel block helpers remain in `processing.cpp`.
+Shared image algorithms remain serial in `processing.cpp`; stage-level scaling
+is intentionally not implemented inside these stage threads.
 
 ```bash
 cmake -S . -B build
